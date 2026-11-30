@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Switch the portfolio's display name (nullchalant -> your real name).
+# Switch the portfolio's display name (current name -> a new display name).
 # Keeps URLs (nullchalant.github.io) and handle links (github.com/nullchalant) intact.
 set -euo pipefail
 
@@ -58,16 +58,24 @@ import sys
 name, dry = sys.argv[1], sys.argv[2] == "1"
 files = ["index.html", "404.html", "README.md"]
 
+initial = name[:1].upper()
+rest = name[1:].lstrip()
+
 subs = [
-    ("nullchalant — security tooling", f"{name} — security tooling"),
-    ("nullchalant builds small, focused security tooling", f"{name} builds small, focused security tooling"),
-    ('<span class="brand">nullchalant</span>', f'<span class="brand">{name}</span>'),
-    ("whoami → nullchalant", f"whoami → {name}"),
-    ('<div class="name">nullchalant</div>', f'<div class="name">{name}</div>'),
-    ("I'm <b>nullchalant</b>.", f"I'm <b>{name}</b>."),
-    ("© 2026 nullchalant", f"© 2026 {name}"),
-    ("404 — nullchalant", f"404 — {name}"),
-    ("Personal portfolio site for **nullchalant**", f"Personal portfolio site for **{name}**"),
+    ("R Bercasio — Independent Security Researcher &amp; Red Teamer",
+     f"{name} — Independent Security Researcher &amp; Red Teamer"),
+    ("R Bercasio is an independent information security researcher",
+     f"{name} is an independent information security researcher"),
+    ('<span class="brand"><b>R</b>&nbsp;Bercasio</span>',
+     f'<span class="brand"><b>{initial}</b>&nbsp;{rest}</span>'),
+    ('"R Bercasio" appears in the title/meta',
+     f'"{name}" appears in the title/meta'),
+    ("whoami → R Bercasio", f"whoami → {name}"),
+    ('<div class="name">R Bercasio</div>', f'<div class="name">{name}</div>'),
+    ("I'm <b>R Bercasio</b>", f"I'm <b>{name}</b>"),
+    ("© 2026 R Bercasio", f"© 2026 {name}"),
+    ("404 — R Bercasio", f"404 — {name}"),
+    ("Personal portfolio site for **R Bercasio**", f"Personal portfolio site for **{name}**"),
 ]
 
 total = 0

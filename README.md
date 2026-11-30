@@ -12,10 +12,12 @@ Project page: https://nullchalant.github.io/arah/ · source: https://github.com/
 |---|---|
 | `index.html` | Single-page portfolio (hero, featured work, about, links) |
 | `404.html` | GitHub Pages custom 404 (inherits the same look) |
+| `assets/fonts.css` | `@font-face` for the self-hosted fonts |
+| `assets/fonts/*.woff2` | Space Grotesk (display), Inter (body), JetBrains Mono (code) — latin subset, OFL |
 | `.nojekyll` | Skip Jekyll processing |
-| `rename.sh` | Swap the display name (`nullchalant` → your real name) without touching URLs |
+| `rename.sh` | Swap the display name (current → new) without touching URLs |
 
-## Switching to your real name
+## Switching the display name
 
 ```bash
 ./rename.sh "Your Real Name" --dry-run   # preview counts
@@ -32,28 +34,23 @@ git diff                                 # review
   (`yourname.github.io`) and ARAH's module path/imports + repo links need a separate
   migration — not handled by this script.
 
-No build step, no external fonts/JS/trackers. Same design system as the ARAH project page
-(colors, mono logo, cards).
+No build step, no external JS/CDN/trackers — fonts are self-hosted (Space Grotesk, Inter,
+JetBrains Mono). Dark blue/violet theme inspired by modern security lab sites.
 
 ## Deploy (GitHub Pages, user site)
 
-This folder is meant to be the repo **`nullchalant.github.io`** — the special name that makes
-GitHub Pages serve it at the domain root.
+**Live:** https://nullchalant.github.io/ — repo `nullchalant/nullchalant.github.io`
+(public), Pages source `main` / `(root)`.
 
-1. Create the public repo `nullchalant/nullchalant.github.io` on GitHub.
-2. Push this folder to `main`:
+To update the site, just commit and push:
 
 ```bash
 cd /mnt/e/portfolio/nullchalant.github.io
-git init -b main
-git remote add origin https://github.com/nullchalant/nullchalant.github.io.git
-git add -A
-git commit -m "Portfolio site"
-git push -u origin main
+git add -A && git commit -m "Update portfolio"
+git push
 ```
 
-3. Repo → **Settings → Pages** → Deploy from a branch → `main` / **`/ (root)`** → Save.
-4. Live at **https://nullchalant.github.io/** (build takes ~1 min).
+Pages rebuilds automatically (~1 min).
 
 ## Links to keep in sync
 
