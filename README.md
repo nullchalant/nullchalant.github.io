@@ -1,6 +1,6 @@
 # nullchalant.github.io
 
-Personal portfolio site for **nullchalant** — hand-written static HTML, GitHub Pages.
+Personal portfolio site for **R Bercasio** — hand-written static HTML, GitHub Pages.
 
 Featured project: **ARAH** (Adaptive Recon & Assessment Harness) — started as a portfolio
 project, now used by bug bounty hunters to speed up the first pass on a host.
