@@ -58,16 +58,11 @@ import sys
 name, dry = sys.argv[1], sys.argv[2] == "1"
 files = ["index.html", "404.html", "README.md"]
 
-initial = name[:1].upper()
-rest = name[1:].lstrip()
-
 subs = [
     ("R Bercasio — Independent Security Researcher &amp; Red Teamer",
      f"{name} — Independent Security Researcher &amp; Red Teamer"),
     ("R Bercasio is an independent information security researcher",
      f"{name} is an independent information security researcher"),
-    ('<span class="brand"><b>R</b>&nbsp;Bercasio</span>',
-     f'<span class="brand"><b>{initial}</b>&nbsp;{rest}</span>'),
     ('"R Bercasio" appears in the title/meta',
      f'"{name}" appears in the title/meta'),
     ("whoami → R Bercasio", f"whoami → {name}"),
