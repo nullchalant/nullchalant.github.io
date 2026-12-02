@@ -2,8 +2,9 @@
 
 Personal portfolio site for **R Bercasio** — hand-written static HTML, GitHub Pages.
 
-Featured project: **ARAH** (Adaptive Recon & Assessment Harness) — started as a portfolio
-project, now used by bug bounty hunters to speed up the first pass on a host.
+Featured project: **ARAH** (Adaptive Recon & Assessment Harness) — one host, full surface:
+fingerprint → JS/source-map mapping → detection checks → reflection/DOM → replayable findings.
+Started as a portfolio project, now used by bug bounty hunters to speed up the first pass on a host.
 Project page: https://nullchalant.github.io/arah/ · source: https://github.com/nullchalant/arah
 
 ## Structure
